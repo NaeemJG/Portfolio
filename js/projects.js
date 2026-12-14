@@ -16,8 +16,12 @@
  *  - tags:        array of tech strings
  *  - image:       path to screenshot — "images/projects/my-app.png"
  *                 Set to null to show the placeholder gradient.
+ *  - status:      (optional) short status line, e.g. "In development"
  *  - liveUrl:     deployed URL — set to null to hide the button
+ *  - liveLabel:   (optional) button text, defaults to "Live Demo"
  *  - codeUrl:     GitHub repo URL — set to null to hide the button
+ *  - secondaryUrl / secondaryLabel: (optional) a second button used
+ *                 instead of "View Code", e.g. a TestFlight link
  * ============================================================
  */
 
@@ -32,6 +36,33 @@ const PROJECTS = [
     image: null,
     liveUrl: "https://greek-fiesta.vercel.app/",
     codeUrl: "https://github.com/NaeemJG"
+  },
+
+  {
+    id: "polyoke",
+    label: "Learn languages with music",
+    title: "Polyoke",
+    description: "A karaoke language-learning app. Search a real song and sing along with time-synced lyrics, translations and easy pronunciation for every line. Lessons teach each song one line at a time, with answers you can speak or tap.",
+    tags: ["React Native (Expo)", "TypeScript", "Supabase", "Claude API", "Speech recognition"],
+    status: "In TestFlight beta (iOS), Android build in testing",
+    image: null,
+    liveUrl: "https://learnbysong.app",
+    liveLabel: "Visit Site",
+    codeUrl: null,
+    secondaryUrl: "https://testflight.apple.com/join/5mpbXejY",
+    secondaryLabel: "TestFlight"
+  },
+
+  {
+    id: "sayit",
+    label: "Say what you need to say",
+    title: "SayIt",
+    description: "A translator that teaches you. Speak in either language and it detects which one, translates, and tracks every word you meet. Save the phrases you need and it builds each into a short spoken lesson, then brings it back with spaced repetition until you can say it without the app.",
+    tags: ["React Native (Expo)", "TypeScript", "Supabase Edge Functions", "Claude API (structured outputs)", "OpenAI Whisper"],
+    status: "In development (v0.1)",
+    image: null,
+    liveUrl: null,
+    codeUrl: null
   }
 
   /*
@@ -84,10 +115,12 @@ function renderProjects() {
         <div class="project-tags">
           ${p.tags.map(t => `<span>${t}</span>`).join('')}
         </div>
-        <div class="project-links">
-          ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="project-link project-link-live">Live Demo ↗</a>` : ''}
+        ${p.status ? `<p class="project-status"><span class="project-status-dot"></span>${p.status}</p>` : ''}
+        ${(p.liveUrl || p.codeUrl || p.secondaryUrl) ? `<div class="project-links">
+          ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="project-link project-link-live">${p.liveLabel || 'Live Demo'} ↗</a>` : ''}
           ${p.codeUrl ? `<a href="${p.codeUrl}" target="_blank" rel="noopener" class="project-link project-link-code">View Code</a>` : ''}
-        </div>
+          ${p.secondaryUrl ? `<a href="${p.secondaryUrl}" target="_blank" rel="noopener" class="project-link project-link-code">${p.secondaryLabel || 'Learn More'} ↗</a>` : ''}
+        </div>` : ''}
       </div>
     </article>
   `).join('');

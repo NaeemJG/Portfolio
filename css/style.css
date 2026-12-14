@@ -684,6 +684,24 @@ ul { list-style: none; }
   border-radius: 4px;
 }
 
+.project-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-dark);
+  margin-bottom: 20px;
+}
+
+.project-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
 .project-links {
   display: flex;
   gap: 10px;
