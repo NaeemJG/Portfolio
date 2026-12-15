@@ -9,7 +9,7 @@
  *  3. Save and push to GitHub — Vercel auto-deploys. Done.
  *
  *  FIELDS:
- *  - id:          unique string, no spaces (e.g. "greek-fiesta")
+ *  - id:          unique string, no spaces (e.g. "my-app")
  *  - label:       short category label shown above the title
  *  - title:       project name
  *  - description: 1–2 sentence summary
@@ -26,17 +26,6 @@
  */
 
 const PROJECTS = [
-
-  {
-    id: "greek-fiesta",
-    label: "Freelance Rebuild",
-    title: "Greek Fiesta — Restaurant Website",
-    description: "Full rebuild of a local restaurant's website. Modernized the design, improved mobile responsiveness, and overhauled the overall user experience.",
-    tags: ["React", "CSS", "Responsive Design"],
-    image: null,
-    liveUrl: "https://greek-fiesta.vercel.app/",
-    codeUrl: "https://github.com/NaeemJG"
-  },
 
   {
     id: "polyoke",
