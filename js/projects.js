@@ -35,7 +35,7 @@ const PROJECTS = [
     tags: ["React Native (Expo)", "TypeScript", "Supabase", "Claude API", "Speech recognition"],
     status: "In TestFlight beta (iOS), Android build in testing",
     image: null,
-    liveUrl: "https://learnbysong.app",
+    liveUrl: "https://polyoke.app",
     liveLabel: "Visit Site",
     codeUrl: null,
     secondaryUrl: "https://testflight.apple.com/join/5mpbXejY",
