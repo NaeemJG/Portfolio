@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
      TYPING ANIMATION (no library needed)
      ───────────────────────────────────────── */
   const typedEl  = document.getElementById('typed-text');
-  const phrases  = ['Jamil Naeem.', 'Software Engineer.', 'Full Stack Developer.', 'Problem Solver.'];
+  const phrases  = ['Jamil Naeem.', 'Software Developer.', 'Front End Developer.', 'HubSpot Developer.'];
   let phraseIdx  = 0;
   let charIdx    = 0;
   let deleting   = false;
